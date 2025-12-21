@@ -76,7 +76,12 @@ export default function Index() {
       }
     } else {
       try {
-        const dataUrl = await domtoimage.toJpeg(imageRef.current, {
+
+        if (!imageRef.current) {
+          throw new Error('Image ref is not available');
+        }
+
+        const dataUrl = await domtoimage.toJpeg(imageRef.current as unknown as HTMLElement, {
           quality: 0.95,
           width: 320,
           height: 440,
